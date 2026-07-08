@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Record</title>
+  </head>
+  <body>
+    <h2>Add Moodle Security Record</h2>
+    <form action="api.php" method="post">
+      <label for="id">ID:</label>
+      <input type="text" id="id" name="id" required /><br /><br />
+
+      <label for="status">Status:</label>
+      <input type="text" id="status" name="status" required /><br /><br />
+
+      <label for="ram_capacity">RAM Capacity:</label>
+      <input
+        type="text"
+        id="ram_capacity"
+        name="ram_capacity"
+        required
+      /><br /><br />
+
+      <input type="submit" value="Add Record" />
+    </form>
+  </body>
+</html>

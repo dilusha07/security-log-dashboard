@@ -1,0 +1,42 @@
+[
+    {
+        "id": "MS001",
+        "status": "active",
+        "ram_capacity": 8
+    },
+    {
+        "id": "MS002",
+        "status": "maintenance",
+        "ram_capacity": 16
+    },
+    {
+        "id": "MS003",
+        "status": "active",
+        "ram_capacity": 8
+    },
+    {
+        "id": "MS004",
+        "status": "maintenance",
+        "ram_capacity": 16
+    },
+    {
+        "id": "MS005",
+        "status": "active",
+        "ram_capacity": 18
+    },
+    {
+        "id": "MS006",
+        "status": "maintenance",
+        "ram_capacity": 16
+    },
+    {
+        "id": "MS009",
+        "status": "active",
+        "ram_capacity": 12
+    },
+    {
+        "id": "MS010",
+        "status": "active",
+        "ram_capacity": 128
+    }
+]

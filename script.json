@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "level": "INFO",
+    "message": "User logged in",
+    "time": "2026-06-26 08:00"
+  },
+  {
+    "id": 2,
+    "level": "CRITICAL",
+    "message": "Database connection failed",
+    "time": "2026-06-26 08:05"
+  },
+  {
+    "id": 3,
+    "level": "WARNING",
+    "message": "Disk usage is high",
+    "time": "2026-06-26 08:10"
+  },
+  {
+    "id": 4,
+    "level": "CRITICAL",
+    "message": "Server memory exceeded",
+    "time": "2026-06-26 08:20"
+  }
+]

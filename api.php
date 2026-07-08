@@ -59,3 +59,62 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     echo json_encode(["error" => "Method not allowed. Use GET."]);
 
 }
+
+//Implement the POST method to write data to the JSON file
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
+
+    // Read the input data from the request body and decode it from JSON to a PHP array
+    $input = json_decode(file_get_contents("php://input"), true);
+
+    //Validate the input data to ensure required fields are present and not empty
+    if (
+        empty($input['id']) ||
+        empty($input['status']) ||
+        empty($input['ram_capacity'])
+    ) {
+
+        // If any required field is missing or empty, return a JSON response indicating invalid data
+        http_response_code(400);
+        echo json_encode([
+            "success" => false,
+            "message" => "Invalid data"
+        ]);
+
+        exit;
+
+    }
+
+    // Read the existing data from the JSON file
+    $data = readData($file);
+    // Check if the ID already exists in the data
+    foreach ($data as $record) {
+        // If the ID already exists, return a JSON response indicating that the ID is already present
+        if ($record['id'] == $input['id']) {
+            http_response_code(409);
+            echo json_encode([
+                 "success" => false,
+                 "message" => "ID already exists"
+             ]);
+            exit;
+        }
+
+    }
+    // Append the new input data to the existing data array
+    $data[] = $input;
+    // Open the JSON file for writing and save the updated data back to the file
+    $handle = fopen($file, "w");
+
+    // Write the updated data to the file in JSON format with pretty print
+    fwrite(
+        $handle,
+        json_encode($data, JSON_PRETTY_PRINT)
+    );
+    // Close the file handle after writing
+    fclose($handle);
+    // Return a JSON response indicating that the record was added successfully
+    http_response_code(201);
+    echo json_encode([
+      "success" => true,
+        "message" => "Record added successfully"
+    ]);
+}

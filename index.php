@@ -22,6 +22,7 @@ $logs = json_decode($json, true);
 
 if ($logs === null) {
 
+    // Handle JSON decoding error
     die("Invalid JSON format");
 
 }
